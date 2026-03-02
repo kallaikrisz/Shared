@@ -1,0 +1,45 @@
+﻿<Window x:Class="Client.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Blackjack Client (WPF)" Height="520" Width="820" WindowStartupLocation="CenterScreen">
+    <Grid Margin="10" ColumnDefinitions="2*,3*">
+        <!-- Bal oldal: csatlakozás és vezérlők -->
+        <StackPanel Margin="0,0,10,0" VerticalAlignment="Top">
+            <TextBlock Text="Szerver IP" />
+            <TextBox Text="{Binding ServerIp}" />
+            <TextBlock Text="Port" />
+            <TextBox Text="{Binding ServerPort}" />
+            <TextBlock Text="Név" />
+            <TextBox Text="{Binding PlayerName}" />
+            <Button Content="Connect" Command="{Binding ConnectCommand}" Margin="0,6,0,0"/>
+            <Separator Margin="0,6,0,6"/>
+            <Button Content="Start Game" Command="{Binding StartCommand}" IsEnabled="{Binding CanStart}" />
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <Button Content="Hit" Command="{Binding HitCommand}" IsEnabled="{Binding CanHit}" Margin="0,0,6,0"/>
+                <Button Content="Stand" Command="{Binding StandCommand}" IsEnabled="{Binding CanStand}" />
+            </StackPanel>
+            <TextBlock Text="{Binding Info}" Foreground="DarkGreen" TextWrapping="Wrap" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <!-- Jobb oldal: dealer állapot -->
+        <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto,Auto">
+            <TextBlock Text="Dealer" FontWeight="Bold" />
+            <ItemsControl Grid.Row="1" ItemsSource="{Binding DealerCards}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="Gray" BorderThickness="1" Margin="2" Padding="4">
+                            <TextBlock Text="{Binding}" />
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Grid.Row="2" Text="{Binding DealerScoreText}" />
+            <Separator Grid.Row="3" Margin="0,6"/>
+        </Grid>
+    </Grid>
+</Window>
